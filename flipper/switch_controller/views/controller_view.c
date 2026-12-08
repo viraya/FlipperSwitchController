@@ -103,6 +103,9 @@ static bool controller_input_callback(InputEvent* event, void* context) {
         SwitchButtonState state;
         switch_pro_report_init(&state);
 
+        // Consume and ignore short press events
+        if (event->type == InputTypeShort) return true;
+
         if(event->type == InputTypePress || event->type == InputTypeLong ||
            event->type == InputTypeRepeat) {
             switch(event->key) {
@@ -202,7 +205,6 @@ static bool controller_input_callback(InputEvent* event, void* context) {
         } else if(event->type == InputTypeRelease) {
             /* Release all buttons */
             switch_pro_usb_set_button_state(&state);
-            if(event->key == InputKeyBack) return false;
             with_view_model(
                 app->controller_view,
                 ControllerModel * m,
